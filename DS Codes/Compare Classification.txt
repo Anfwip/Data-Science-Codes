@@ -1,0 +1,40 @@
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.svm import SVC # Add a third model: Support Vector Machine
+from sklearn.metrics import accuracy_score, precision_score, recall_score
+from sklearn.datasets import load_breast_cancer
+
+# 1. Load and split the data (must be the same split for all models)
+data = load_breast_cancer()
+X = data.data
+y = data.target
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+
+# 2. Define the models to compare
+models = {
+    "Logistic Regression": LogisticRegression(max_iter=10000),
+    "Random Forest": RandomForestClassifier(random_state=42),
+    "Support Vector Machine": SVC()
+}
+
+# 3. Train, predict, and evaluate each model
+results = []
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    
+    # Get metrics
+    accuracy = accuracy_score(y_test, y_pred)
+    precision = precision_score(y_test, y_pred, average='weighted')
+    recall = recall_score(y_test, y_pred, average='weighted')
+    
+    results.append([name, accuracy, precision, recall])
+
+# 4. Create a DataFrame to display results clearly
+results_df = pd.DataFrame(results, columns=["Model", "Accuracy", "Precision", "Recall"])
+
+print("--- Model Comparison ---")
+# Use to_string() for better console formatting
+print(results_df.to_string(index=False))

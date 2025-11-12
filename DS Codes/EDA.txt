@@ -1,0 +1,30 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load a sample dataset (replace 'iris' with your project data)
+df = sns.load_dataset('iris')
+
+# 1. View the first few rows
+print("--- Head ---")
+print(df.head())
+
+# 2. Get information about data types and null values
+print("\n--- Info ---")
+df.info()
+
+# 3. Get descriptive statistics (mean, std, min, max, etc.)
+print("\n--- Describe ---")
+print(df.describe())
+
+# 4. Basic visualization: Histogram of a variable
+plt.figure(figsize=(6, 4))
+sns.histplot(df['sepal_length'], kde=True)
+plt.title('Histogram of Sepal Length')
+plt.show()
+
+# 5. Basic visualization: Scatter plot to see relationships
+plt.figure(figsize=(6, 4))
+sns.scatterplot(x='sepal_length', y='sepal_width', hue='species', data=df)
+plt.title('Sepal Length vs. Sepal Width')
+plt.show()

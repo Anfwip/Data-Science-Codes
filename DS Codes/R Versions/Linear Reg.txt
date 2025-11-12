@@ -1,0 +1,32 @@
+# 1. Create simple sample data
+# X = Feature (e.g., Years of Experience), y = Target (e.g., Salary)
+df <- data.frame(
+  x = c(1, 2, 3, 4, 5, 6, 7, 8, 9, 10),
+  y = c(30, 35, 40, 45, 50, 55, 60, 65, 70, 75)
+)
+
+# 2. Split the data (base R method)
+set.seed(42) # for reproducible results
+sample_size <- floor(0.8 * nrow(df))
+train_indices <- sample(seq_len(nrow(df)), size = sample_size)
+
+train_data <- df[train_indices, ]
+test_data <- df[-train_indices, ]
+
+# 3. Create and train the model
+# The formula y ~ x means "predict y using x"
+model <- lm(y ~ x, data = train_data)
+
+# 4. Check the coefficients and summary
+print("--- Model Summary ---")
+print(summary(model))
+print("--- Coefficients ---")
+print(coef(model))
+
+# 5. Make predictions on the test set
+predictions <- predict(model, newdata = test_data)
+print(paste("Predictions:", paste(round(predictions, 2), collapse = ", ")))
+
+# 6. Evaluate the model (Mean Squared Error)
+mse <- mean((test_data$y - predictions)^2)
+print(paste("Mean Squared Error:", round(mse, 4)))

@@ -1,0 +1,24 @@
+# 1. Load sample data (use iris, but remove the 'Species' label)
+data(iris)
+# Select only the 4 numeric feature columns
+iris_data <- iris[, 1:4] 
+
+# 2. Create and train the K-Means model
+set.seed(42)
+# We know there are 3 species, so we set centers = 3
+# nstart = 25 runs the algorithm 25 times to find the best result
+kmeans_result <- kmeans(iris_data, centers = 3, nstart = 25)
+
+# 3. View the results (cluster sizes, centers)
+print(kmeans_result)
+
+# 4. Plot the clusters
+# We'll plot two of the features, colored by the assigned cluster
+plot(iris_data[, c("Sepal.Length", "Sepal.Width")], 
+     col = kmeans_result$cluster, 
+     main = "K-Means Clustering Results",
+     pch = 20, cex = 2)
+
+# Add the cluster centers to the plot
+points(kmeans_result$centers[, c("Sepal.Length", "Sepal.Width")], 
+       col = 1:3, pch = 4, cex = 4, lwd = 4)

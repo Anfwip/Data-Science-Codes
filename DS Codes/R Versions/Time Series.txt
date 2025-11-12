@@ -1,0 +1,20 @@
+# Load the forecast library
+library(forecast)
+
+# 1. Load a classic time series dataset (AirPassengers)
+# This data is already a 'ts' (time series) object
+data(AirPassengers)
+ts_data <- AirPassengers
+
+# 2. Plot the time series (base R plot is great for this)
+plot(ts_data, 
+     main = "Time Series Data (Airline Passengers)", 
+     xlab = "Year", 
+     ylab = "Number of Passengers")
+
+# 3. Decompose the time series (Trend, Seasonality, Residual)
+# 'multiplicative' is used because the seasonal variation grows with the trend
+decomposition <- decompose(ts_data, type = "multiplicative")
+
+# 4. Plot the decomposition
+plot(decomposition)

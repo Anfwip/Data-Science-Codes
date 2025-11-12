@@ -1,0 +1,28 @@
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.datasets import make_blobs
+
+# 1. Create sample blob data (ideal for clustering)
+X, _ = make_blobs(n_samples=300, centers=4, cluster_std=1.0, random_state=42)
+
+# 2. Plot the raw data (before clustering)
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.scatter(X[:, 0], X[:, 1], s=30)
+plt.title('Original Unlabeled Data')
+
+# 3. Create and train the K-Means model
+# We specify k=4 clusters (since we created 4 centers)
+kmeans = KMeans(n_clusters=4, random_state=42, n_init=10)
+kmeans.fit(X)
+
+# 4. Get the cluster labels and centers
+labels = kmeans.labels_
+centers = kmeans.cluster_centers_
+
+# 5. Plot the clustered data
+plt.subplot(1, 2, 2)
+plt.scatter(X[:, 0], X[:, 1], c=labels, s=30, cmap='viridis') # Color by label
+plt.scatter(centers[:, 0], centers[:, 1], c='red', s=200, alpha=0.75, marker='X') # Plot centers
+plt.title('K-Means Clustering Results')
+plt.show()

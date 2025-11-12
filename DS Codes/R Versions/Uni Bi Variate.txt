@@ -1,0 +1,22 @@
+library(ggplot2)
+# Load sample 'tips' dataset from the 'reshape2' package
+library(reshape2)
+data(tips)
+
+# 1. Univariate Analysis: Boxplot
+# Shows the distribution of a single continuous variable
+ggplot(tips, aes(y = total_bill)) +
+  geom_boxplot(fill = "lightblue") +
+  ggtitle("Univariate Analysis: Boxplot of Total Bill")
+
+# 2. Univariate Analysis: Bar plot (Countplot)
+# Shows the count of a single categorical variable
+ggplot(tips, aes(x = day)) +
+  geom_bar(fill = "orange") +
+  ggtitle("Univariate Analysis: Count of Tips by Day")
+
+# 3. Bivariate Analysis: Boxplot (Categorical vs. Continuous)
+# Shows the distribution of 'total_bill' for each 'day'
+ggplot(tips, aes(x = day, y = total_bill)) +
+  geom_boxplot(aes(fill = day)) +
+  ggtitle("Bivariate Analysis: Total Bill by Day")

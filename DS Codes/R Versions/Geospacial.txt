@@ -1,0 +1,16 @@
+library(sf)
+library(ggplot2)
+
+# 1. Load a built-in sample dataset (North Carolina counties)
+# This reads a shapefile included with the 'sf' package
+nc <- st_read(system.file("shape/nc.shp", package = "sf"), quiet = TRUE)
+
+# 2. View the first few rows (it's like a data.frame with a 'geometry' column)
+print(head(nc))
+
+# 3. Create a basic plot using ggplot2's geom_sf()
+# We can color the map using a data column, like 'AREA'
+ggplot(data = nc) +
+  geom_sf(aes(fill = AREA)) +
+  ggtitle("Basic Geospatial Plot: North Carolina Counties by Area") +
+  theme_minimal()

@@ -1,0 +1,27 @@
+library(sentimentr)
+
+# 1. Create some example sentences
+sentences <- c(
+  "This is a great product! I love it.",
+  "The movie was terrible. I hated every minute.",
+  "The food was okay, not bad but not special either.",
+  "I am feeling very happy today.",
+  "This is just a neutral statement."
+)
+
+print("--- Sentiment Analysis Results ---")
+
+# 2. Analyze the sentences
+# 'sentiment_by' aggregates scores for each sentence (element_id)
+sentiment_scores <- sentiment_by(sentences)
+
+print(sentiment_scores)
+
+# 3. Add a simple Positive/Negative/Neutral label
+# 'ave_sentiment' is the average score, similar to VADER's 'compound'
+sentiment_scores$Overall <- ifelse(sentiment_scores$ave_sentiment >= 0.05, "Positive",
+                                   ifelse(sentiment_scores$ave_sentiment <= -0.05, "Negative", "Neutral"))
+
+# Print a cleaner summary
+print("--- Final Classification ---")
+print(sentiment_scores[, c("element_id", "ave_sentiment", "Overall")])

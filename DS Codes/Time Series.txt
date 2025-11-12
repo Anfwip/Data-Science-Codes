@@ -1,0 +1,31 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+from statsmodels.tsa.seasonal import seasonal_decompose
+
+# 1. Load a classic time series dataset (Airline Passengers)
+try:
+    df = pd.read_csv('https://raw.githubusercontent.com/jbrownlee/Datasets/master/airline-passengers.csv')
+    df['Month'] = pd.to_datetime(df['Month'])
+    df = df.set_index('Month')
+    df.columns = ['Passengers']
+except Exception as e:
+    print(f"Error loading data. Creating dummy data. {e}")
+    dates = pd.date_range(start='2010-01-01', periods=144, freq='MS')
+    values = np.random.randint(100, 500, 144)
+    df = pd.DataFrame({'Passengers': values}, index=dates)
+
+
+# 2. Plot the time series
+df.plot(figsize=(10, 5))
+plt.title('Time Series Data (Airline Passengers)')
+plt.show()
+
+# 3. Decompose the time series (Trend, Seasonality, Residual)
+# We know it's monthly data, so the period is 12
+decomposition = seasonal_decompose(df['Passengers'], model='multiplicative', period=12)
+
+fig = decomposition.plot()
+fig.set_size_inches(10, 8)
+plt.suptitle('Time Series Decomposition')
+plt.tight_layout(rect=[0, 0.03, 1, 0.95])
+plt.show()

@@ -1,0 +1,39 @@
+library(randomForest)
+library(e1071) # For SVM
+library(nnet)  # For multinomial logistic regression
+
+# 1. Load and split the data (must be the same split for all models)
+data(iris)
+set.seed(42)
+sample_size <- floor(0.7 * nrow(iris))
+train_indices <- sample(seq_len(nrow(iris)), size = sample_size)
+
+train_data <- iris[train_indices, ]
+test_data <- iris[-train_indices, ]
+
+# --- Model 1: Random Forest ---
+model_rf <- randomForest(Species ~ ., data = train_data)
+pred_rf <- predict(model_rf, newdata = test_data)
+acc_rf <- mean(pred_rf == test_data$Species) # Simple accuracy calculation
+
+# --- Model 2: Support Vector Machine (SVM) ---
+model_svm <- svm(Species ~ ., data = train_data)
+pred_svm <- predict(model_svm, newdata = test_data)
+acc_svm <- mean(pred_svm == test_data$Species)
+
+# --- Model 3: Multinomial Logistic Regression ---
+# (Used for classification with 3+ classes)
+model_log <- multinom(Species ~ ., data = train_data, trace = FALSE) # trace=FALSE is for quiet
+pred_log <- predict(model_log, newdata = test_data)
+acc_log <- mean(pred_log == test_data$Species)
+
+# 4. Create a data frame to display results
+results_df <- data.frame(
+  Model = c("Random Forest", "Support Vector Machine", "Multinomial Log-Reg"),
+  Accuracy = c(acc_rf, acc_svm, acc_log)
+)
+
+print("--- Model Comparison ---")
+# Format accuracy to 4 decimal places
+results_df$Accuracy <- round(results_df$Accuracy, 4)
+print(results_df)

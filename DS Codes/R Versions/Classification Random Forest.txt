@@ -1,0 +1,30 @@
+library(randomForest)
+
+# 1. Load sample dataset (the full, 3-class iris dataset)
+data(iris)
+# The target variable 'Species' must be a factor for classification
+iris$Species <- as.factor(iris$Species)
+
+# 2. Split data
+set.seed(42)
+sample_size <- floor(0.7 * nrow(iris))
+train_indices <- sample(seq_len(nrow(iris)), size = sample_size)
+
+train_data <- iris[train_indices, ]
+test_data <- iris[-train_indices, ]
+
+# 3. Create and train the model
+# Formula: Species ~ .  means "predict Species using all other columns"
+model_rf <- randomForest(Species ~ ., data = train_data, ntree = 100)
+
+# 4. Make predictions
+predictions_rf <- predict(model_rf, newdata = test_data)
+
+# 5. Evaluate the model
+print("--- Random Forest Results ---")
+conf_matrix_rf <- table(Actual = test_data$Species, Predicted = predictions_rf)
+print("Confusion Matrix:")
+print(conf_matrix_rf)
+
+accuracy_rf <- sum(diag(conf_matrix_rf)) / sum(conf_matrix_rf)
+print(paste("Accuracy:", round(accuracy_rf, 4)))

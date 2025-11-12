@@ -1,0 +1,33 @@
+# 1. Load sample dataset (we'll make iris binary: 'setosa' vs. 'not setosa')
+data(iris)
+binary_df <- iris
+binary_df$Species <- ifelse(binary_df$Species == "setosa", 1, 0)
+binary_df$Species <- as.factor(binary_df$Species) # Treat as a category
+
+# 2. Split data into training and testing sets
+set.seed(42)
+sample_size <- floor(0.7 * nrow(binary_df))
+train_indices <- sample(seq_len(nrow(binary_df)), size = sample_size)
+
+train_data <- binary_df[train_indices, ]
+test_data <- binary_df[-train_indices, ]
+
+# 3. Create and train the model
+# family = "binomial" specifies logistic regression
+model <- glm(Species ~ ., data = train_data, family = "binomial")
+
+# 4. Make predictions
+# type = "response" gives probabilities (e.g., 0.9 = 90% chance of being 1)
+probabilities <- predict(model, newdata = test_data, type = "response")
+# Classify: if probability > 0.5, predict 1 (setosa), else 0 (not setosa)
+predictions <- ifelse(probabilities > 0.5, 1, 0)
+
+# 5. Evaluate the model (Confusion Matrix)
+conf_matrix <- table(Actual = test_data$Species, Predicted = predictions)
+print("--- Logistic Regression Results ---")
+print("Confusion Matrix:")
+print(conf_matrix)
+
+# Calculate accuracy
+accuracy <- sum(diag(conf_matrix)) / sum(conf_matrix)
+print(paste("Accuracy:", round(accuracy, 4)))

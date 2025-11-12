@@ -1,0 +1,30 @@
+# Load libraries
+library(dplyr)
+library(ggplot2)
+
+# Load a sample dataset (built-in 'iris' dataset)
+# Replace this with your own data, e.g.: df <- read.csv("your_project_data.csv")
+df <- iris
+
+# 1. View the first few rows
+print("--- Head ---")
+print(head(df))
+
+# 2. Get information about data types and null values (structure)
+print("--- Info (Structure) ---")
+str(df)
+
+# 3. Get descriptive statistics
+print("--- Describe (Summary) ---")
+print(summary(df))
+
+# 4. Basic visualization: Histogram of a variable
+# We use aes() to map variables to aesthetics (like x-axis)
+ggplot(df, aes(x = Sepal.Length)) +
+  geom_histogram(binwidth = 0.2, fill = "#0072B2", alpha = 0.7) +
+  ggtitle("Histogram of Sepal Length")
+
+# 5. Basic visualization: Scatter plot to see relationships
+ggplot(df, aes(x = Sepal.Length, y = Sepal.Width, color = Species)) +
+  geom_point() +
+  ggtitle("Sepal Length vs. Sepal Width")

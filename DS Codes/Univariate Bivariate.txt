@@ -1,0 +1,26 @@
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+# Load sample 'tips' dataset
+df = sns.load_dataset('tips')
+
+# 1. Univariate Analysis: Boxplot
+# Shows the distribution of a single continuous variable
+plt.figure(figsize=(6, 4))
+sns.boxplot(x=df['total_bill'])
+plt.title('Univariate Analysis: Boxplot of Total Bill')
+plt.show()
+
+# 2. Univariate Analysis: Countplot
+# Shows the count of a single categorical variable
+plt.figure(figsize=(6, 4))
+sns.countplot(x='day', data=df)
+plt.title('Univariate Analysis: Count of Tips by Day')
+plt.show()
+
+# 3. Bivariate Analysis: Boxplot (Categorical vs. Continuous)
+# Shows the distribution of 'total_bill' for each 'day'
+plt.figure(figsize=(6, 4))
+sns.boxplot(x='day', y='total_bill', data=df)
+plt.title('Bivariate Analysis: Total Bill by Day')
+plt.show()
